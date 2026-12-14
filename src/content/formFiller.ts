@@ -93,7 +93,10 @@ function findQuestion(exactLabel: string): HTMLElement | undefined {
 function setTextField(exactLabel: string, value: string): void {
   const question = findQuestion(exactLabel);
   if (!question) throw new Error(`項目「${exactLabel}」が見つかりません`);
-  const input = question.querySelector<HTMLInputElement>("input.inputs-input, textarea");
+  // inputs-input は2026-12のサイト更新前のクラス名（戻された場合に備えて残す）
+  const input = question.querySelector<HTMLInputElement>(
+    "input.t-input__inner, input.inputs-input, textarea"
+  );
   if (!input) throw new Error(`項目「${exactLabel}」の入力欄が見つかりません`);
   setNativeValue(input, value);
 }
